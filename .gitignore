@@ -1,0 +1,9 @@
+work/
+__pycache__/
+build/
+.gradle/
+*.apk
+*.ts
+local.properties
+tools/local.json
+release-key/

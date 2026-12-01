@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+// The release key is not in the repository: tools/make_release_key.py makes one in release-key/.
+// Without it a release build is left unsigned.
+def keyFile = rootProject.file('release-key/keystore.properties')
+def key = new Properties()
+if (keyFile.exists())
+    keyFile.withInputStream { key.load(it) }
+
+android {
+    namespace 'au.home.hdhr'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'au.home.hdhr'
+        minSdk 26
+        targetSdk 34
+        versionCode 2
+        versionName '0.1.0'
+    }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile file(key['storeFile'])
+                storePassword key['storePassword']
+                keyAlias key['keyAlias']
+                keyPassword key['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keyFile.exists() ? signingConfigs.release : null
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+}

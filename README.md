@@ -195,14 +195,6 @@ The app takes a few options when started over the debugging link, for testing:
 
 For example: `adb shell am start -n au.home.hdhr/.PlayerActivity --ez demo true`
 
-## Not there yet
-
-- Choosing between several HDHomeRuns has only been tried with one real HDHomeRun and a pretend second.
-- Broadcasts at 30 or 60 pictures a second: the app now asks the screen for 60 for them, but this has
-  only been tried on 25 and 50.
-- The broadcast's guide has only been tried on Australian DVB-T. ATSC (North America) sends its guide
-  differently and is not read.
-
 ## Reports and fixes
 
 Both are welcome. If you have worked out a fix, send it as a pull request. If you have found a problem
